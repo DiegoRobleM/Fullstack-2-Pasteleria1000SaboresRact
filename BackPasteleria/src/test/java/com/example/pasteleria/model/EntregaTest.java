@@ -7,17 +7,9 @@ import org.junit.jupiter.api.Test;
 class EntregaTest {
 
 	@Test
-	void domicilioCuestaTresMilPesos() {
+	void domicilioCuestaRetiroEsGratisYLoDesconocidoEsNull() {
 		assertThat(Entrega.de("domicilio")).isEqualTo(new Entrega("Despacho a domicilio", 3000));
-	}
-
-	@Test
-	void retiroEsGratis() {
 		assertThat(Entrega.de("retiro").costo()).isZero();
-	}
-
-	@Test
-	void claveDesconocidaDevuelveNull() {
 		assertThat(Entrega.de("dron")).isNull();
 		assertThat(Entrega.de(null)).isNull();
 	}

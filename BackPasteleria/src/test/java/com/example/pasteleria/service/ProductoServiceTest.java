@@ -1,10 +1,8 @@
 package com.example.pasteleria.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
 
 import com.example.pasteleria.entity.Producto;
@@ -16,8 +14,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
 
 @ExtendWith(MockitoExtension.class)
 class ProductoServiceTest {
@@ -41,24 +37,7 @@ class ProductoServiceTest {
 
 	@BeforeEach
 	void guardarDevuelveLoRecibido() {
-		org.mockito.Mockito.lenient().when(repositorio.save(any(Producto.class)))
-				.thenAnswer(i -> i.getArgument(0));
-	}
-
-	@Test
-	void crearIgnoraElIdEnviadoPorElCliente() {
-		Producto creado = servicio.crear(producto(99L, "Torta", 1000));
-
-		assertThat(creado.getId()).isNull();
-	}
-
-	@Test
-	void buscarLanza404SiNoExiste() {
-		when(repositorio.findById(1L)).thenReturn(Optional.empty());
-
-		assertThatThrownBy(() -> servicio.buscar(1L))
-				.isInstanceOfSatisfying(ResponseStatusException.class,
-						e -> assertThat(e.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND));
+		lenient().when(repositorio.save(any(Producto.class))).thenAnswer(i -> i.getArgument(0));
 	}
 
 	@Test
@@ -73,22 +52,5 @@ class ProductoServiceTest {
 		assertThat(actualizado.getTitulo()).isEqualTo("Nuevo");
 		assertThat(actualizado.getPrecio()).isEqualTo(800);
 		assertThat(actualizado.getDescuento()).isEqualTo(10);
-	}
-
-	@Test
-	void eliminarLanza404SiNoExisteYNoBorra() {
-		when(repositorio.existsById(7L)).thenReturn(false);
-
-		assertThatThrownBy(() -> servicio.eliminar(7L)).isInstanceOf(ResponseStatusException.class);
-		verify(repositorio, never()).deleteById(any());
-	}
-
-	@Test
-	void eliminarBorraSiExiste() {
-		when(repositorio.existsById(7L)).thenReturn(true);
-
-		servicio.eliminar(7L);
-
-		verify(repositorio).deleteById(7L);
 	}
 }

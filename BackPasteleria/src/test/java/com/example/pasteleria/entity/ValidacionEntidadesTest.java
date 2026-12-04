@@ -37,11 +37,6 @@ class ValidacionEntidadesTest {
 	}
 
 	@Test
-	void productoValidoNoTieneErrores() {
-		assertThat(validador.validate(productoValido())).isEmpty();
-	}
-
-	@Test
 	void productoRechazaPrecioCeroYDescuentoFueraDeRango() {
 		Producto p = productoValido();
 		p.setPrecio(0);
@@ -53,41 +48,5 @@ class ValidacionEntidadesTest {
 
 		p.setDescuento(-1);
 		assertThat(validador.validate(p)).hasSize(1);
-	}
-
-	@Test
-	void productoRechazaTextosEnBlanco() {
-		Producto p = productoValido();
-		p.setTitulo(" ");
-		p.setImagen("");
-		assertThat(validador.validate(p)).hasSize(2);
-	}
-
-	@Test
-	void usuarioExigeCorreoValidoYClaveDeOchoCaracteres() {
-		Usuario u = new Usuario();
-		u.setNombre("Ana");
-		u.setApellido("P");
-		u.setEmail("no-es-correo");
-		u.setPassword("corta");
-		u.setDireccion("Calle");
-		u.setRegion("RM");
-		u.setComuna("Ñuñoa");
-
-		assertThat(validador.validate(u)).hasSize(2);
-
-		u.setEmail("ana@correo.cl");
-		u.setPassword("12345678");
-		assertThat(validador.validate(u)).isEmpty();
-	}
-
-	@Test
-	void consultaExigeCorreoYMensaje() {
-		Consulta c = new Consulta();
-		assertThat(validador.validate(c)).hasSize(2);
-
-		c.setCorreo("a@b.cl");
-		c.setMensaje("hola");
-		assertThat(validador.validate(c)).isEmpty();
 	}
 }

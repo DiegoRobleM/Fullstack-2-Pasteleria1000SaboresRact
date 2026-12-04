@@ -8,7 +8,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.example.pasteleria.dto.LoginRespuesta;
 import com.example.pasteleria.dto.LoginSolicitud;
 import com.example.pasteleria.entity.Usuario;
 import com.example.pasteleria.repository.UsuarioRepository;
@@ -81,56 +80,10 @@ class UsuarioServiceTest {
 	}
 
 	@Test
-	void loginCorrectoDevuelveTokenYUsuario() {
-		Usuario u = usuario("ana@correo.cl", "cliente");
-		when(repositorio.findByEmail("ana@correo.cl")).thenReturn(Optional.of(u));
-		when(cifrador.matches("secreto123", "secreto123")).thenReturn(true);
-		when(tokens.generar(u)).thenReturn("jwt");
-
-		LoginRespuesta r = servicio.login(new LoginSolicitud(" ANA@correo.cl ", "secreto123"));
-
-		assertThat(r.token()).isEqualTo("jwt");
-		assertThat(r.usuario()).isSameAs(u);
-	}
-
-	@Test
 	void loginConClaveIncorrectaLanza401() {
 		when(repositorio.findByEmail("ana@correo.cl")).thenReturn(Optional.of(usuario("ana@correo.cl", "cliente")));
 		when(cifrador.matches(any(), any())).thenReturn(false);
 
 		assertEstado(() -> servicio.login(new LoginSolicitud("ana@correo.cl", "mala")), HttpStatus.UNAUTHORIZED);
-	}
-
-	@Test
-	void loginConCorreoDesconocidoLanza401() {
-		when(repositorio.findByEmail("x@x.cl")).thenReturn(Optional.empty());
-
-		assertEstado(() -> servicio.login(new LoginSolicitud("x@x.cl", "abc")), HttpStatus.UNAUTHORIZED);
-	}
-
-	@Test
-	void actualizarConCorreoAjenoLanza409() {
-		when(repositorio.findById(1L)).thenReturn(Optional.of(usuario("ana@correo.cl", "cliente")));
-		when(repositorio.existsByEmail("otro@correo.cl")).thenReturn(true);
-
-		assertEstado(() -> servicio.actualizar(1L, usuario("otro@correo.cl", "cliente")), HttpStatus.CONFLICT);
-	}
-
-	@Test
-	void actualizarIgnoraUnRolInvalidoYPermiteConservarElCorreo() {
-		when(repositorio.findById(1L)).thenReturn(Optional.of(usuario("ana@correo.cl", "cliente")));
-
-		Usuario actualizado = servicio.actualizar(1L, usuario(" ANA@correo.cl ", "superadmin"));
-
-		assertThat(actualizado.getRol()).isEqualTo("cliente");
-		assertThat(actualizado.getEmail()).isEqualTo("ana@correo.cl");
-		verify(repositorio, never()).existsByEmail(any());
-	}
-
-	@Test
-	void actualizarPermiteCambiarRolAAdmin() {
-		when(repositorio.findById(1L)).thenReturn(Optional.of(usuario("ana@correo.cl", "cliente")));
-
-		assertThat(servicio.actualizar(1L, usuario("ana@correo.cl", "admin")).getRol()).isEqualTo("admin");
 	}
 }

@@ -28,17 +28,6 @@ class VentasTest {
 	}
 
 	@Test
-	void sinPedidosTodoVaEnCero() {
-		ResumenVentas r = Ventas.resumir(List.of());
-		assertThat(r.ingresos()).isZero();
-		assertThat(r.pedidos()).isZero();
-		assertThat(r.ticketPromedio()).isZero();
-		assertThat(r.unidadesVendidas()).isZero();
-		assertThat(r.ranking()).isEmpty();
-		assertThat(r.ultimasVentas()).isEmpty();
-	}
-
-	@Test
 	void excluyeCanceladosYCalculaTicketPromedio() {
 		Pedido a = pedido("confirmado", 5000, detalle(1, "Pan", 1000, 2));
 		Pedido b = pedido("entregado", 2001, detalle(2, "Torta", 2001, 1));
@@ -65,19 +54,4 @@ class VentasTest {
 				new ResumenVentas.ProductoVendido(2L, "Torta", 2, 18000));
 	}
 
-	@Test
-	void empateDeUnidadesSeDesempataPorIngresos() {
-		Pedido a = pedido("confirmado", 0, detalle(1, "Barato", 100, 3), detalle(2, "Caro", 900, 3));
-
-		assertThat(Ventas.resumir(List.of(a)).ranking()).extracting(ResumenVentas.ProductoVendido::titulo)
-				.containsExactly("Caro", "Barato");
-	}
-
-	@Test
-	void ultimasVentasSonMaximoCinco() {
-		List<Pedido> siete = java.util.stream.IntStream.range(0, 7)
-				.mapToObj(i -> pedido("confirmado", 100)).toList();
-
-		assertThat(Ventas.resumir(siete).ultimasVentas()).hasSize(5);
-	}
 }

@@ -5,10 +5,12 @@ import com.example.pasteleria.dto.ResumenVentas;
 import com.example.pasteleria.entity.DetallePedido;
 import com.example.pasteleria.entity.Pedido;
 import com.example.pasteleria.entity.Producto;
+import com.example.pasteleria.model.Entrega;
+import com.example.pasteleria.model.Precios;
+import com.example.pasteleria.model.Ventas;
 import com.example.pasteleria.repository.PedidoRepository;
 import com.example.pasteleria.repository.ProductoRepository;
 import java.time.Instant;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,22 +28,8 @@ public class PedidoService {
 	public static final Set<String> ESTADOS =
 			Set.of("confirmado", "en preparación", "despachado", "entregado", "cancelado");
 
-	/** Mismas opciones que el front (services/pedidos.js). */
-	private static final Map<String, Entrega> ENTREGAS = Map.of(
-			"domicilio", new Entrega("Despacho a domicilio", 3000),
-			"retiro", new Entrega("Retiro en tienda", 0));
-
-	private record Entrega(String nombre, int costo) {
-	}
-
 	private final PedidoRepository repositorio;
 	private final ProductoRepository productos;
-
-	/** Igual que precioFinal() del front: precio con descuento, redondeado al peso. */
-	public static int precioFinal(int precio, int descuento) {
-		int d = Math.min(100, Math.max(0, descuento));
-		return (int) Math.round(precio * (1 - d / 100.0));
-	}
 
 	/**
 	 * Crea un pedido con pago aprobado. Los precios se leen de la base de datos, no del cliente.
@@ -49,7 +37,7 @@ public class PedidoService {
 	 */
 	@Transactional
 	public Pedido crear(PedidoSolicitud solicitud, String correoCuenta) {
-		Entrega entrega = ENTREGAS.get(solicitud.entrega());
+		Entrega entrega = Entrega.de(solicitud.entrega());
 		if (entrega == null) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Selecciona una opción de entrega válida.");
 		}
@@ -73,7 +61,7 @@ public class PedidoService {
 			detalle.setCategoria(producto.getCategoria());
 			detalle.setPrecio(producto.getPrecio());
 			detalle.setDescuento(producto.getDescuento());
-			detalle.setPrecioFinal(precioFinal(producto.getPrecio(), producto.getDescuento()));
+			detalle.setPrecioFinal(Precios.precioFinal(producto.getPrecio(), producto.getDescuento()));
 			detalle.setCantidad(entrada.getValue());
 			pedido.getProductos().add(detalle);
 			subtotal = Math.addExact(subtotal, Math.multiplyExact(detalle.getPrecioFinal(), detalle.getCantidad()));
@@ -133,32 +121,9 @@ public class PedidoService {
 		repositorio.deleteById(id);
 	}
 
-	/**
-	 * Panel de ventas (RF-15). Excluye pedidos cancelados. Ticket promedio = ingresos / pedidos,
-	 * redondeado al peso; sin pedidos todo vale cero.
-	 */
+	/** Panel de ventas (RF-15). La lógica vive en {@link Ventas}. */
 	@Transactional(readOnly = true)
 	public ResumenVentas resumen() {
-		List<Pedido> validos = listar().stream().filter(p -> !"cancelado".equals(p.getEstado())).toList();
-		long ingresos = validos.stream().mapToLong(Pedido::getTotal).sum();
-		int unidades = 0;
-		Map<Long, ResumenVentas.ProductoVendido> porProducto = new LinkedHashMap<>();
-		for (Pedido pedido : validos) {
-			for (DetallePedido d : pedido.getProductos()) {
-				unidades += d.getCantidad();
-				long monto = (long) d.getPrecioFinal() * d.getCantidad();
-				porProducto.merge(d.getProductoId(),
-						new ResumenVentas.ProductoVendido(d.getProductoId(), d.getTitulo(), d.getCantidad(), monto),
-						(a, b) -> new ResumenVentas.ProductoVendido(a.productoId(), a.titulo(),
-								a.unidades() + b.unidades(), a.ingresos() + b.ingresos()));
-			}
-		}
-		List<ResumenVentas.ProductoVendido> ranking = porProducto.values().stream()
-				.sorted(Comparator.comparingInt(ResumenVentas.ProductoVendido::unidades).reversed()
-						.thenComparing(Comparator.comparingLong(ResumenVentas.ProductoVendido::ingresos).reversed()))
-				.toList();
-		long ticket = validos.isEmpty() ? 0 : Math.round((double) ingresos / validos.size());
-		return new ResumenVentas(ingresos, validos.size(), ticket, unidades, ranking,
-				validos.stream().limit(5).toList());
+		return Ventas.resumir(listar());
 	}
 }

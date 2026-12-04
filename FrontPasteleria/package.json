@@ -12,6 +12,7 @@
     "test:styles": "node --test tests/styles.test.mjs",
     "test:tienda": "node --test tests/tienda.test.mjs",
     "formatear": "prettier --write src tests scripts karma.conf.cjs",
+    "test:model": "node --test tests/model/*.test.mjs",
     "test:unitarias": "node scripts/pruebas-unitarias.mjs",
     "test:e2e": "node --test --test-concurrency=1 tests/router.test.mjs tests/styles.test.mjs tests/tienda.test.mjs",
     "test:visual": "node scripts/revision-visual.mjs"

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Alerta from "../../components/alerta/alerta.jsx";
 import AlertaFormulario from "../../components/alerta/alertaFormulario.jsx";
 import { Link } from "react-router-dom";
@@ -22,13 +22,14 @@ import {
   cambiarEstadoConsulta,
 } from "../../services/consultas.js";
 import { obtenerUsuarios } from "../../services/autenticacion.js";
+import { obtenerResumenVentas } from "../../services/pedidos.js";
 import { categorias } from "../../data/categorias.js";
 import { paginas } from "../../app/pages.js";
 
 export default function Administrador() {
-  const { usuario, productos, pedidos, refrescarProductos, refrescarPedidos } =
-    useTienda();
+  const { usuario, productos, refrescarProductos } = useTienda();
   const [secciones, establecerSecciones] = useState({ ventas: true }); // Ventas activo por defecto
+  const [ventas, establecerVentas] = useState(null); // null: aún sin datos
   const [consultas, establecerConsultas] = useState([]);
   const [usuarios, establecerUsuarios] = useState([]);
   const [productoEnEdicion, establecerProductoEnEdicion] = useState(null);
@@ -39,13 +40,18 @@ export default function Administrador() {
   async function mostrarSeccion(seccion) {
     establecerSecciones((actuales) => ({ ...actuales, [seccion]: true }));
     try {
-      if (seccion === "ventas") await refrescarPedidos();
+      if (seccion === "ventas") establecerVentas(await obtenerResumenVentas());
       if (seccion === "consultas") establecerConsultas(await obtenerConsultas());
       if (seccion === "usuarios") establecerUsuarios(await obtenerUsuarios());
     } catch (error) {
       establecerMensaje({ tipo: "danger", texto: error.message });
     }
   }
+
+  // La sección de ventas parte abierta, así que se carga al entrar.
+  useEffect(() => {
+    mostrarSeccion("ventas");
+  }, []);
 
   async function guardarProducto(datos) {
     if (productoEnEdicion) {
@@ -89,38 +95,9 @@ export default function Administrador() {
     }
   }
 
-  // CÁLCULOS KPI DEL DASHBOARD DE VENTAS
-  const listaPedidos = pedidos || [];
-  const totalIngresos = listaPedidos.reduce(
-    (acc, p) => acc + (Number(p.total) || 0),
-    0,
-  );
-  const cantidadPedidos = listaPedidos.length;
-  const ticketPromedio =
-    cantidadPedidos > 0 ? Math.round(totalIngresos / cantidadPedidos) : 0;
-  const totalUnidades = listaPedidos.reduce((acc, p) => {
-    const unidades =
-      p.productos?.reduce(
-        (sum, item) => sum + (Number(item.cantidad) || 0),
-        0,
-      ) || 0;
-    return acc + unidades;
-  }, 0);
-
-  // CÁLCULO DE PRODUCTOS MÁS VENDIDOS
-  const mapaProductosVendidos = {};
-  listaPedidos.forEach((p) => {
-    p.productos?.forEach((item) => {
-      const titulo = item.titulo || "Producto";
-      mapaProductosVendidos[titulo] =
-        (mapaProductosVendidos[titulo] || 0) + (Number(item.cantidad) || 0);
-    });
-  });
-
-  const rankingProductos = Object.entries(mapaProductosVendidos)
-    .map(([titulo, cantidad]) => ({ titulo, cantidad }))
-    .sort((a, b) => b.cantidad - a.cantidad)
-    .slice(0, 5);
+  const rankingProductos = ventas?.ranking.slice(0, 5) ?? [];
+  const ultimasVentas = ventas?.ultimasVentas ?? [];
+  const mostrarMonto = (monto) => (ventas ? formatearPrecio(monto) : "—");
 
   const SECCIONES_INFO = [
     {
@@ -254,7 +231,7 @@ export default function Administrador() {
                   {"Dashboard de Ventas"}
                 </h2>
                 <span id="total-ventas-kpi" className={estilos.badgeConteo}>
-                  {formatearPrecio(totalIngresos)}
+                  {mostrarMonto(ventas?.ingresos)}
                 </span>
               </div>
 
@@ -266,7 +243,7 @@ export default function Administrador() {
                       {"Ingresos Totales"}
                     </span>
                     <span id="ventas-ingresos" className={estilos.kpiValor}>
-                      {formatearPrecio(totalIngresos)}
+                      {mostrarMonto(ventas?.ingresos)}
                     </span>
                     <span className={estilos.kpiSub}>
                       {"Ventas acumuladas"}
@@ -278,7 +255,7 @@ export default function Administrador() {
                   <div className={estilos.kpiCard}>
                     <span className={estilos.kpiTitulo}>{"Total Pedidos"}</span>
                     <span id="ventas-pedidos" className={estilos.kpiValor}>
-                      {cantidadPedidos}
+                      {ventas?.pedidos ?? "—"}
                     </span>
                     <span className={estilos.kpiSub}>
                       {"Órdenes procesadas"}
@@ -292,7 +269,7 @@ export default function Administrador() {
                       {"Ticket Promedio"}
                     </span>
                     <span id="ventas-promedio" className={estilos.kpiValor}>
-                      {formatearPrecio(ticketPromedio)}
+                      {mostrarMonto(ventas?.ticketPromedio)}
                     </span>
                     <span className={estilos.kpiSub}>{"Por cada compra"}</span>
                   </div>
@@ -304,7 +281,7 @@ export default function Administrador() {
                       {"Unidades Vendidas"}
                     </span>
                     <span id="ventas-unidades" className={estilos.kpiValor}>
-                      {totalUnidades}
+                      {ventas?.unidadesVendidas ?? "—"}
                     </span>
                     <span className={estilos.kpiSub}>
                       {"Productos vendidos"}
@@ -325,7 +302,10 @@ export default function Administrador() {
                     {rankingProductos.length ? (
                       <ul className={estilos.listaRanking}>
                         {rankingProductos.map((prod, index) => (
-                          <li key={prod.titulo} className={estilos.itemRanking}>
+                          <li
+                            key={prod.productoId}
+                            className={estilos.itemRanking}
+                          >
                             <div className={estilos.infoRanking}>
                               <span className={estilos.posicionRanking}>
                                 {`#${index + 1}`}
@@ -335,7 +315,7 @@ export default function Administrador() {
                               </span>
                             </div>
                             <span className={estilos.badgeCantidadRanking}>
-                              {`${prod.cantidad} uds.`}
+                              {`${prod.unidades} uds.`}
                             </span>
                           </li>
                         ))}
@@ -355,7 +335,7 @@ export default function Administrador() {
                       {"Últimas Ventas Registradas"}
                     </h3>
 
-                    {listaPedidos.length ? (
+                    {ultimasVentas.length ? (
                       <div className="table-responsive">
                         <table className={estilos.tablaVentas}>
                           <thead>
@@ -367,7 +347,7 @@ export default function Administrador() {
                             </tr>
                           </thead>
                           <tbody>
-                            {listaPedidos.slice(0, 6).map((ped) => (
+                            {ultimasVentas.map((ped) => (
                               <tr key={ped.id}>
                                 <td>
                                   <span className={estilos.badgeIdTabla}>

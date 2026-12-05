@@ -54,6 +54,15 @@ export async function obtenerPedidos(usuario) {
   return (await pedirApi(ruta)).map(adaptarPedido);
 }
 
+/** Indicadores del panel de ventas. Los calcula el backend, sin pedidos cancelados. Solo administradores. */
+export async function obtenerResumenVentas() {
+  const resumen = await pedirApi("/pedidos/resumen");
+  return {
+    ...resumen,
+    ultimasVentas: resumen.ultimasVentas.map(adaptarPedido),
+  };
+}
+
 /**
  * Valida la compra y, si el pago simulado es aprobado, la registra en el backend.
  * Los precios y totales los calcula el servidor.

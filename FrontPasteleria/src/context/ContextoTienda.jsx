@@ -111,7 +111,6 @@ export function ProveedorTienda({ children }) {
         pedidos,
         refrescarProductos,
         refrescarUsuario,
-        refrescarPedidos,
         agregarProducto,
         cambiarCantidad,
         quitarProducto,

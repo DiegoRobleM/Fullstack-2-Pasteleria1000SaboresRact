@@ -50,7 +50,7 @@ Todas las rutas empiezan con `http://localhost:8080/api`. La documentación inte
 | `GET /pedidos/mios` | Cliente con sesión | Perfil: historial de compras |
 | `GET /pedidos/{id}` | Admin o dueño del pedido | Disponible en la API |
 | `GET /pedidos`, `PATCH /pedidos/{id}/estado`, `DELETE /pedidos/{id}` | Admin | Panel de administración: ventas |
-| `GET /pedidos/resumen` | Admin | Disponible en la API (ingresos, ticket promedio, ranking) |
+| `GET /pedidos/resumen` | Admin | Panel de administración: ventas (ingresos, ticket promedio, ranking) |
 | `GET /usuarios`, `GET /usuarios/{id}`, `PUT /usuarios/{id}`, `DELETE /usuarios/{id}` | Admin | Panel de administración: usuarios |
 
 Códigos de respuesta usados: 200, 201 (creado), 204 (eliminado), 400 (datos inválidos), 401 (sin token o token inválido), 403 (rol sin permiso), 404 (no existe), 409 (correo duplicado). Los errores siempre llegan como `{"mensaje": "..."}` gracias a `ManejadorErrores`, y el frontend muestra ese mensaje tal cual.

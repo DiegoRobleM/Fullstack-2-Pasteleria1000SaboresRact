@@ -272,6 +272,12 @@ test("Compra aprobada precarga datos, guarda un único pedido y conserva los pre
         sessionStorage.setItem("usuarioActivo", JSON.stringify(usuario)),
       sesion(ADMIN),
     );
+    // Un pedido cancelado no cuenta en el panel de ventas.
+    api.estado.pedidos.push({
+      ...api.estado.pedidos[0],
+      id: 999,
+      estado: "cancelado",
+    });
     await page.goto(base + "/administrador");
     await expect(page.locator("#ventas-ingresos")).toHaveText("$16.000");
     await expect(page.locator("#ventas-pedidos")).toHaveText("1");

@@ -75,6 +75,36 @@ function precioFinal(precio, descuento) {
   return Math.round(precio * (1 - d / 100));
 }
 
+/** Igual que Ventas.resumir() del backend: no cuenta los pedidos cancelados. */
+function resumirVentas(pedidos) {
+  const validos = pedidos.filter((p) => p.estado !== "cancelado");
+  const ingresos = validos.reduce((suma, p) => suma + p.total, 0);
+  const porProducto = new Map();
+  for (const d of validos.flatMap((p) => p.productos)) {
+    const { productoId, titulo } = d;
+    const fila = porProducto.get(productoId) ?? {
+      productoId,
+      titulo,
+      unidades: 0,
+      ingresos: 0,
+    };
+    fila.unidades += d.cantidad;
+    fila.ingresos += d.precioFinal * d.cantidad;
+    porProducto.set(productoId, fila);
+  }
+  const ranking = [...porProducto.values()].sort(
+    (a, b) => b.unidades - a.unidades || b.ingresos - a.ingresos,
+  );
+  return {
+    ingresos,
+    pedidos: validos.length,
+    ticketPromedio: validos.length ? Math.round(ingresos / validos.length) : 0,
+    unidadesVendidas: ranking.reduce((suma, fila) => suma + fila.unidades, 0),
+    ranking,
+    ultimasVentas: validos.slice(0, 5),
+  };
+}
+
 /**
  * Crea una API simulada.
  * - productos: catálogo inicial (por defecto, el de src/data). Se les asignan IDs 1, 2, 3...
@@ -303,6 +333,8 @@ export function crearApiSimulada({ productos, usuarios = [] } = {}) {
       if (!esAdmin) return soloAdmin();
       if (metodo === "GET" && segmentos.length === 1)
         return responder(200, recientes(estado.pedidos));
+      if (metodo === "GET" && segmentos[1] === "resumen")
+        return responder(200, resumirVentas(recientes(estado.pedidos)));
     }
 
     return error(404, "Ruta no simulada: " + metodo + " " + ruta);

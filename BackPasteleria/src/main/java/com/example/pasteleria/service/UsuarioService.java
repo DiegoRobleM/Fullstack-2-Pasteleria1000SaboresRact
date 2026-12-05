@@ -2,6 +2,8 @@ package com.example.pasteleria.service;
 
 import com.example.pasteleria.dto.LoginRespuesta;
 import com.example.pasteleria.dto.LoginSolicitud;
+import com.example.pasteleria.dto.RegistroSolicitud;
+import com.example.pasteleria.dto.UsuarioSolicitud;
 import com.example.pasteleria.entity.Usuario;
 import com.example.pasteleria.repository.UsuarioRepository;
 import java.util.List;
@@ -23,14 +25,21 @@ public class UsuarioService {
 
 	/** Crea una cuenta de cliente. Responde 409 si el correo ya existe. */
 	@Transactional
-	public Usuario registrar(Usuario usuario) {
-		usuario.setId(null);
-		usuario.setEmail(usuario.getEmail().trim().toLowerCase());
-		if (repositorio.existsByEmail(usuario.getEmail())) {
+	public Usuario registrar(RegistroSolicitud solicitud) {
+		String email = solicitud.email().trim().toLowerCase();
+		if (repositorio.existsByEmail(email)) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe una cuenta asociada a ese correo.");
 		}
+		Usuario usuario = new Usuario();
+		usuario.setNombre(solicitud.nombre());
+		usuario.setApellido(solicitud.apellido());
+		usuario.setEmail(email);
+		usuario.setPassword(cifrador.encode(solicitud.password()));
 		usuario.setRol("cliente"); // El registro público nunca crea administradores.
-		usuario.setPassword(cifrador.encode(usuario.getPassword()));
+		usuario.setDireccion(solicitud.direccion());
+		usuario.setTipoPropiedad(solicitud.tipoPropiedad());
+		usuario.setRegion(solicitud.region());
+		usuario.setComuna(solicitud.comuna());
 		return repositorio.save(usuario);
 	}
 
@@ -67,25 +76,30 @@ public class UsuarioService {
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado."));
 	}
 
-	/** Edita un usuario conservando su ID. 404 si no existe, 409 si el correo nuevo ya está en uso. */
+	/**
+	 * Edita un usuario conservando su ID, y su contraseña si no viene una nueva.
+	 * 404 si no existe, 409 si el correo nuevo ya está en uso.
+	 */
 	@Transactional
-	public Usuario actualizar(Long id, Usuario datos) {
+	public Usuario actualizar(Long id, UsuarioSolicitud datos) {
 		Usuario usuario = buscar(id);
-		String email = datos.getEmail().trim().toLowerCase();
+		String email = datos.email().trim().toLowerCase();
 		if (!email.equals(usuario.getEmail()) && repositorio.existsByEmail(email)) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe una cuenta asociada a ese correo.");
 		}
-		usuario.setNombre(datos.getNombre());
-		usuario.setApellido(datos.getApellido());
+		usuario.setNombre(datos.nombre());
+		usuario.setApellido(datos.apellido());
 		usuario.setEmail(email);
-		usuario.setPassword(cifrador.encode(datos.getPassword()));
-		if ("admin".equals(datos.getRol()) || "cliente".equals(datos.getRol())) {
-			usuario.setRol(datos.getRol());
+		if (datos.password() != null) {
+			usuario.setPassword(cifrador.encode(datos.password()));
 		}
-		usuario.setDireccion(datos.getDireccion());
-		usuario.setTipoPropiedad(datos.getTipoPropiedad());
-		usuario.setRegion(datos.getRegion());
-		usuario.setComuna(datos.getComuna());
+		if ("admin".equals(datos.rol()) || "cliente".equals(datos.rol())) {
+			usuario.setRol(datos.rol());
+		}
+		usuario.setDireccion(datos.direccion());
+		usuario.setTipoPropiedad(datos.tipoPropiedad());
+		usuario.setRegion(datos.region());
+		usuario.setComuna(datos.comuna());
 		return repositorio.save(usuario);
 	}
 

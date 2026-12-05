@@ -1,5 +1,6 @@
 package com.example.pasteleria.service;
 
+import com.example.pasteleria.dto.ConsultaSolicitud;
 import com.example.pasteleria.entity.Consulta;
 import com.example.pasteleria.repository.ConsultaRepository;
 import java.time.Instant;
@@ -21,11 +22,11 @@ public class ConsultaService {
 
 	/** Guarda una consulta nueva como "pendiente". ID y fecha los asigna el servidor. */
 	@Transactional
-	public Consulta crear(Consulta consulta) {
-		consulta.setId(null);
-		consulta.setCorreo(consulta.getCorreo().trim().toLowerCase());
-		consulta.setMensaje(consulta.getMensaje().trim());
-		consulta.setNombre(consulta.getNombre() == null ? "" : consulta.getNombre().trim());
+	public Consulta crear(ConsultaSolicitud solicitud) {
+		Consulta consulta = new Consulta();
+		consulta.setCorreo(solicitud.correo().trim().toLowerCase());
+		consulta.setMensaje(solicitud.mensaje().trim());
+		consulta.setNombre(solicitud.nombre() == null ? "" : solicitud.nombre().trim());
 		consulta.setFecha(Instant.now());
 		consulta.setEstado("pendiente");
 		return repositorio.save(consulta);

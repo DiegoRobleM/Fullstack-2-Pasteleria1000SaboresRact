@@ -21,13 +21,13 @@ flowchart LR
 | Backend | Spring Boot 4, Spring Security (OAuth2 Resource Server), Spring Data JPA, springdoc-openapi | Lógica de negocio, validación, autenticación JWT, autorización por rol, documentación Swagger |
 | Datos | MySQL en AWS RDS | Tablas `usuario`, `producto`, `consulta`, `pedido` y `detalle_pedido` |
 
-El backend sigue la estructura por capas **controller → service → repository → entity**. Los controladores solo reciben y responden, los servicios contienen la lógica de negocio y los repositorios (Spring Data JPA) acceden a la base de datos.
+El backend sigue la estructura por capas **controller → service → repository → entity**. Los controladores solo reciben y responden, los servicios contienen la lógica de negocio y los repositorios (Spring Data JPA) acceden a la base de datos. Los datos que envía el cliente llegan en DTO (`dto/*Solicitud`), donde se validan; las entidades solo se usan para guardar y responder.
 
 ## 2. Modelo de datos
 
 | Entidad | Campos principales | Reglas del cliente que refleja |
 | --- | --- | --- |
-| Usuario | id, nombre, apellido, email (único), password (BCrypt), rol, direccion, tipoPropiedad, region, comuna | El registro público siempre crea un `cliente`; la contraseña nunca se devuelve en JSON (`WRITE_ONLY`) |
+| Usuario | id, nombre, apellido, email (único), password (BCrypt), rol, direccion, tipoPropiedad, region, comuna | El registro público siempre crea un `cliente`; la contraseña nunca se devuelve en JSON (`@JsonIgnore`) |
 | Producto | id, titulo, descripcion, imagen, categoria, precio, descuento (0 a 100) | Catálogo por categorías con descuento porcentual |
 | Consulta | id, nombre, correo, mensaje, fecha, estado | Formulario de contacto; estados `pendiente`, `en revisión`, `resuelta` |
 | Pedido | id, fecha, estado, correoCliente, datos de envío, entrega, costoEntrega, subtotal, total | Compra con despacho a domicilio ($3.000) o retiro en tienda ($0) |

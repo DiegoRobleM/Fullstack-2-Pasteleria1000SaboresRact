@@ -1,5 +1,6 @@
 package com.example.pasteleria.controller;
 
+import com.example.pasteleria.dto.UsuarioSolicitud;
 import com.example.pasteleria.entity.Usuario;
 import com.example.pasteleria.service.UsuarioService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -38,9 +39,10 @@ public class UsuarioController {
 		return servicio.buscar(id);
 	}
 
+	/** Edita una cuenta. Si no se envía contraseña, se conserva la actual. */
 	@PutMapping("/{id}")
-	public Usuario actualizar(@PathVariable Long id, @Valid @RequestBody Usuario usuario) {
-		return servicio.actualizar(id, usuario);
+	public Usuario actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioSolicitud solicitud) {
+		return servicio.actualizar(id, solicitud);
 	}
 
 	@DeleteMapping("/{id}")

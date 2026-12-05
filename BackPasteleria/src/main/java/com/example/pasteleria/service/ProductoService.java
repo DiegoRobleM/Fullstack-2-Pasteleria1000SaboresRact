@@ -1,5 +1,6 @@
 package com.example.pasteleria.service;
 
+import com.example.pasteleria.dto.ProductoSolicitud;
 import com.example.pasteleria.entity.Producto;
 import com.example.pasteleria.repository.ProductoRepository;
 import java.util.List;
@@ -17,9 +18,8 @@ public class ProductoService {
 
 	/** Guarda un producto nuevo. El ID siempre lo genera la base de datos. */
 	@Transactional
-	public Producto crear(Producto producto) {
-		producto.setId(null);
-		return repositorio.save(producto);
+	public Producto crear(ProductoSolicitud solicitud) {
+		return repositorio.save(copiar(solicitud, new Producto()));
 	}
 
 	/** Devuelve todos los productos guardados. */
@@ -37,15 +37,18 @@ public class ProductoService {
 
 	/** Edita un producto conservando su ID. Responde 404 si no existe. */
 	@Transactional
-	public Producto actualizar(Long id, Producto datos) {
-		Producto producto = buscar(id);
-		producto.setTitulo(datos.getTitulo());
-		producto.setDescripcion(datos.getDescripcion());
-		producto.setImagen(datos.getImagen());
-		producto.setCategoria(datos.getCategoria());
-		producto.setPrecio(datos.getPrecio());
-		producto.setDescuento(datos.getDescuento());
-		return repositorio.save(producto);
+	public Producto actualizar(Long id, ProductoSolicitud solicitud) {
+		return repositorio.save(copiar(solicitud, buscar(id)));
+	}
+
+	private static Producto copiar(ProductoSolicitud solicitud, Producto producto) {
+		producto.setTitulo(solicitud.titulo());
+		producto.setDescripcion(solicitud.descripcion());
+		producto.setImagen(solicitud.imagen());
+		producto.setCategoria(solicitud.categoria());
+		producto.setPrecio(solicitud.precio());
+		producto.setDescuento(solicitud.descuento());
+		return producto;
 	}
 
 	/** Elimina un producto. Responde 404 si no existe. */

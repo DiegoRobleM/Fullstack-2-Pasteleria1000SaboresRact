@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
 
+import com.example.pasteleria.dto.ProductoSolicitud;
 import com.example.pasteleria.entity.Producto;
 import com.example.pasteleria.repository.ProductoRepository;
 import java.util.Optional;
@@ -43,8 +44,7 @@ class ProductoServiceTest {
 	@Test
 	void actualizarConservaElIdYCopiaLosCampos() {
 		when(repositorio.findById(5L)).thenReturn(Optional.of(producto(5L, "Viejo", 500)));
-		Producto datos = producto(null, "Nuevo", 800);
-		datos.setDescuento(10);
+		ProductoSolicitud datos = new ProductoSolicitud("Nuevo", "desc", "img.jpg", "pasteleria", 800, 10);
 
 		Producto actualizado = servicio.actualizar(5L, datos);
 

@@ -2,6 +2,7 @@ package com.example.pasteleria.controller;
 
 import com.example.pasteleria.dto.LoginRespuesta;
 import com.example.pasteleria.dto.LoginSolicitud;
+import com.example.pasteleria.dto.RegistroSolicitud;
 import com.example.pasteleria.entity.Usuario;
 import com.example.pasteleria.service.UsuarioService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -27,8 +28,8 @@ public class AuthController {
 	/** Crea una cuenta de cliente (201). 400 si faltan datos, 409 si el correo ya existe. */
 	@PostMapping("/registro")
 	@ResponseStatus(HttpStatus.CREATED)
-	public Usuario registrar(@Valid @RequestBody Usuario usuario) {
-		return servicio.registrar(usuario);
+	public Usuario registrar(@Valid @RequestBody RegistroSolicitud solicitud) {
+		return servicio.registrar(solicitud);
 	}
 
 	/** Devuelve { token, usuario }. 401 si el correo o la contraseña no coinciden. */

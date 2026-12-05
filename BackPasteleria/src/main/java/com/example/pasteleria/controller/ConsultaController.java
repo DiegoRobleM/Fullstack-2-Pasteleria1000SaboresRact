@@ -1,6 +1,7 @@
 package com.example.pasteleria.controller;
 
 import com.example.pasteleria.dto.CambioEstado;
+import com.example.pasteleria.dto.ConsultaSolicitud;
 import com.example.pasteleria.entity.Consulta;
 import com.example.pasteleria.service.ConsultaService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -29,8 +30,8 @@ public class ConsultaController {
 	/** Envía una consulta (201). 400 si falta correo o mensaje. */
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public Consulta crear(@Valid @RequestBody Consulta consulta) {
-		return servicio.crear(consulta);
+	public Consulta crear(@Valid @RequestBody ConsultaSolicitud solicitud) {
+		return servicio.crear(solicitud);
 	}
 
 	@GetMapping

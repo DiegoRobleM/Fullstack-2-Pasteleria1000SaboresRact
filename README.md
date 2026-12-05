@@ -69,4 +69,4 @@ Abrir `http://localhost:5173`. Para usar otra dirección de la API, definir `VIT
 
 - Frontend: `npm test` ejecuta 10 pruebas unitarias (Jasmine y Karma) y 24 casos de navegador (Playwright) que usan una API simulada con los mismos endpoints, tokens y códigos que el backend. Ver [docs/TESTING.md](docs/TESTING.md).
 - Frontend, capa `model`: `npm run test:model` ejecuta 7 pruebas de carrito, precios y productos. No están incluidas en `npm test`.
-- Backend: `.\mvnw test` ejecuta 13 pruebas unitarias de `model`, servicios y validaciones, que no usan la base de datos, y una que comprueba que la aplicación arranca. Esta última necesita las mismas variables de la base de datos.
+- Backend: `.\mvnw test` ejecuta 14 pruebas unitarias de `model`, servicios y validaciones, que no usan la base de datos, y una que comprueba que la aplicación arranca. Esta última necesita las mismas variables de la base de datos.

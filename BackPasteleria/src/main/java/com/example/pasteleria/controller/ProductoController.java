@@ -1,5 +1,6 @@
 package com.example.pasteleria.controller;
 
+import com.example.pasteleria.dto.ProductoSolicitud;
 import com.example.pasteleria.entity.Producto;
 import com.example.pasteleria.service.ProductoService;
 import jakarta.validation.Valid;
@@ -26,8 +27,8 @@ public class ProductoController {
 	/** Crea un producto. Si faltan datos o son inválidos, Spring responde 400. */
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public Producto crear(@Valid @RequestBody Producto producto) {
-		return servicio.crear(producto);
+	public Producto crear(@Valid @RequestBody ProductoSolicitud solicitud) {
+		return servicio.crear(solicitud);
 	}
 
 	/** Lista todos los productos. */
@@ -44,8 +45,8 @@ public class ProductoController {
 
 	/** Edita un producto conservando su ID (404 si no existe, 400 si los datos son inválidos). */
 	@PutMapping("/{id}")
-	public Producto actualizar(@PathVariable Long id, @Valid @RequestBody Producto producto) {
-		return servicio.actualizar(id, producto);
+	public Producto actualizar(@PathVariable Long id, @Valid @RequestBody ProductoSolicitud solicitud) {
+		return servicio.actualizar(id, solicitud);
 	}
 
 	/** Elimina un producto (204 si se elimina, 404 si no existe). */

@@ -9,6 +9,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.example.pasteleria.dto.LoginSolicitud;
+import com.example.pasteleria.dto.RegistroSolicitud;
+import com.example.pasteleria.dto.UsuarioSolicitud;
 import com.example.pasteleria.entity.Usuario;
 import com.example.pasteleria.repository.UsuarioRepository;
 import java.util.Optional;
@@ -53,6 +55,10 @@ class UsuarioServiceTest {
 		return u;
 	}
 
+	private static RegistroSolicitud registro(String email) {
+		return new RegistroSolicitud("Ana", "Pérez", email, "secreto123", "Calle 1", "Casa", "metropolitana", "santiago");
+	}
+
 	private static void assertEstado(Runnable accion, HttpStatus esperado) {
 		assertThatThrownBy(accion::run).isInstanceOfSatisfying(ResponseStatusException.class,
 				e -> assertThat(e.getStatusCode()).isEqualTo(esperado));
@@ -60,12 +66,8 @@ class UsuarioServiceTest {
 
 	@Test
 	void registrarNuncaCreaAdministradoresYCifraLaClave() {
-		Usuario u = usuario("  Ana@Correo.CL ", "admin");
-		u.setId(77L);
+		Usuario guardado = servicio.registrar(registro("  Ana@Correo.CL "));
 
-		Usuario guardado = servicio.registrar(u);
-
-		assertThat(guardado.getId()).isNull();
 		assertThat(guardado.getRol()).isEqualTo("cliente");
 		assertThat(guardado.getEmail()).isEqualTo("ana@correo.cl");
 		assertThat(guardado.getPassword()).isEqualTo("hash:secreto123");
@@ -75,8 +77,20 @@ class UsuarioServiceTest {
 	void registrarConCorreoExistenteLanza409() {
 		when(repositorio.existsByEmail("ana@correo.cl")).thenReturn(true);
 
-		assertEstado(() -> servicio.registrar(usuario("ana@correo.cl", null)), HttpStatus.CONFLICT);
+		assertEstado(() -> servicio.registrar(registro("ana@correo.cl")), HttpStatus.CONFLICT);
 		verify(repositorio, never()).save(any());
+	}
+
+	@Test
+	void actualizarSinClaveConservaLaActual() {
+		when(repositorio.findById(1L)).thenReturn(Optional.of(usuario("ana@correo.cl", "cliente")));
+
+		Usuario editado = servicio.actualizar(1L, new UsuarioSolicitud("Ana María", "Pérez", "ana@correo.cl", null,
+				"admin", "Calle 1", "Casa", "metropolitana", "santiago"));
+
+		assertThat(editado.getNombre()).isEqualTo("Ana María");
+		assertThat(editado.getRol()).isEqualTo("admin");
+		assertThat(editado.getPassword()).isEqualTo("secreto123");
 	}
 
 	@Test

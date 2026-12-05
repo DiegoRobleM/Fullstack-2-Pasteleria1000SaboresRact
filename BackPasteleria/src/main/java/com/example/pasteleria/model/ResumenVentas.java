@@ -1,4 +1,4 @@
-package com.example.pasteleria.dto;
+package com.example.pasteleria.model;
 
 import com.example.pasteleria.entity.Pedido;
 import java.util.List;

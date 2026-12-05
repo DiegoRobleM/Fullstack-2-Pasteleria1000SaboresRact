@@ -1,5 +1,5 @@
 import { formatearPrecio } from "../../utils/formatoPrecio.js";
-import { precioFinal } from "../../utils/precios.js";
+import { precioFinal } from "../../model/precios.js";
 export function PrecioProducto({ producto }) {
   return (
     <>

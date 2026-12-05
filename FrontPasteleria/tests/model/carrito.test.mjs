@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { agregarAlCarrito, cambiarCantidadCarrito } from "../../src/model/index.js";
+import { agregarAlCarrito, cambiarCantidadCarrito } from "../../src/model/carrito.js";
 
 const a = { id: 1, titulo: "A", precio: 100 };
 

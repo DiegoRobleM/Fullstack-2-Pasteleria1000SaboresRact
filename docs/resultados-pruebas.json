@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-26T07:18:01.613Z",
+  "fecha": "2026-12-05T01:25:09.097Z",
   "zonaHoraria": "America/Santiago",
   "herramienta": "Jasmine y Karma",
   "total": 10,
@@ -13,7 +13,7 @@
       "entrada": "Texto Guardado y tipo success",
       "esperado": "Texto, color success y role status",
       "estado": "Aprobada",
-      "duracionMs": 16,
+      "duracionMs": 14,
       "errores": [],
       "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
     },
@@ -33,7 +33,7 @@
       "entrada": "mensaje null",
       "esperado": "Alerta vacía y oculta",
       "estado": "Aprobada",
-      "duracionMs": 2,
+      "duracionMs": 1,
       "errores": [],
       "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
     },
@@ -63,7 +63,7 @@
       "entrada": "Producto de 10000 con descuento 20%",
       "esperado": "Nombre y precio final 8000",
       "estado": "Aprobada",
-      "duracionMs": 13,
+      "duracionMs": 10,
       "errores": [],
       "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
     },
@@ -73,7 +73,7 @@
       "entrada": "Clic Agregar al carrito y callback spy",
       "esperado": "Una llamada y producto guardado",
       "estado": "Aprobada",
-      "duracionMs": 14,
+      "duracionMs": 13,
       "errores": [],
       "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
     },
@@ -83,7 +83,7 @@
       "entrada": "Escribir FRUTILLA",
       "esperado": "Una tarjeta de Pastel de Frutilla",
       "estado": "Aprobada",
-      "duracionMs": 39,
+      "duracionMs": 37,
       "errores": [],
       "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
     },
@@ -93,7 +93,7 @@
       "entrada": "Carrito sin productos",
       "esperado": "Mensaje informativo de carrito vacío",
       "estado": "Aprobada",
-      "duracionMs": 2,
+      "duracionMs": 1,
       "errores": [],
       "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
     },
@@ -103,7 +103,7 @@
       "entrada": "Producto recibido por props y precio 15000",
       "esperado": "Nombre precargado y callback con precio 15000",
       "estado": "Aprobada",
-      "duracionMs": 3,
+      "duracionMs": 9,
       "errores": [],
       "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
     }

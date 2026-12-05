@@ -1,12 +1,12 @@
 package com.example.pasteleria.service;
 
 import com.example.pasteleria.dto.PedidoSolicitud;
-import com.example.pasteleria.dto.ResumenVentas;
 import com.example.pasteleria.entity.DetallePedido;
 import com.example.pasteleria.entity.Pedido;
 import com.example.pasteleria.entity.Producto;
 import com.example.pasteleria.model.Entrega;
 import com.example.pasteleria.model.Precios;
+import com.example.pasteleria.model.ResumenVentas;
 import com.example.pasteleria.model.Ventas;
 import com.example.pasteleria.repository.PedidoRepository;
 import com.example.pasteleria.repository.ProductoRepository;

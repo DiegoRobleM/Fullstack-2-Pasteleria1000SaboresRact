@@ -1,11 +1,6 @@
 import { pedirApi } from "./api.js";
-import { normalizarCarrito } from "./carrito.js";
-
-// Deben coincidir con las opciones del backend (PedidoService).
-export const opcionesEntrega = [
-  { id: "domicilio", nombre: "Despacho a domicilio", costo: 3000 },
-  { id: "retiro", nombre: "Retiro en tienda", costo: 0 },
-];
+import { normalizarCarrito } from "../model/carrito.js";
+import { opcionesEntrega } from "../model/entrega.js";
 
 /**
  * Convierte el pedido del backend a la forma que usan las páginas

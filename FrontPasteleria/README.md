@@ -48,9 +48,10 @@ Los cobros son simulados: no hay pasarela de pago real. El flujo completo está 
 - src/components/carrito y src/components/administracion: filas y tablas reutilizables.
 - src/components/alerta: Alerta para avisos generales y AlertaFormulario para mensajes de validación o éxito. Admiten colores Bootstrap, visibilidad, contenido, ID, clases y referencias; los formularios reutilizan la presentación de uno o varios mensajes.
 - src/context/ContextoTienda.jsx: carrito, productos, usuario y pedidos compartidos.
-- src/services: validación y llamadas a la API (api.js, productos, pedidos, consultas y autenticación); no importan componentes React.
+- src/model: reglas de negocio puras (precios, carrito, entrega y validación de productos), sin React ni llamadas a la API.
+- src/services: validación y llamadas a la API (api.js, productos, pedidos, consultas, autenticación y sesión); no importan componentes React.
 - src/hooks: título de página y notificación con limpieza del temporizador.
-- src/utils: almacenamiento, precios, imágenes y combinación de clases.
+- src/utils: almacenamiento, formato de precios, imágenes y combinación de clases.
 - src/styles: estilos globales y compartidos. Los estilos locales usan CSS Modules.
 
 Se retiraron usePageBindings, los diccionarios genéricos props/content y el adaptador de páginas. App conserva el montaje por visita, el desplazamiento inicial y la protección de acceso. Los nombres propios están en español; las APIs de React, Bootstrap y React Router, las claves persistidas y la convención routes.jsx mantienen sus nombres.

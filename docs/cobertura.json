@@ -1,29 +1,29 @@
 {
-  "fecha": "2026-11-26T07:18:01.613Z",
+  "fecha": "2026-12-05T01:25:09.097Z",
   "total": {
     "lines": {
-      "total": 293,
-      "covered": 132,
+      "total": 292,
+      "covered": 130,
       "skipped": 0,
-      "pct": 45.05
+      "pct": 44.52
     },
     "statements": {
-      "total": 332,
-      "covered": 144,
+      "total": 331,
+      "covered": 142,
       "skipped": 0,
-      "pct": 43.37
+      "pct": 42.9
     },
     "functions": {
-      "total": 106,
+      "total": 108,
       "covered": 54,
       "skipped": 0,
-      "pct": 50.94
+      "pct": 50
     },
     "branches": {
-      "total": 247,
-      "covered": 86,
+      "total": 245,
+      "covered": 85,
       "skipped": 0,
-      "pct": 34.81
+      "pct": 34.69
     },
     "branchesTrue": {
       "total": 0,

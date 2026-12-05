@@ -1,6 +1,6 @@
 # Informe de pruebas y cobertura
 
-Ejecución: 26-11-2026, 4:18:01 a. m. (America/Santiago).
+Ejecución: 04-12-2026, 10:25:09 p. m. (America/Santiago).
 
 ## Resultado unitario verificado
 
@@ -10,10 +10,10 @@ Herramientas: Jasmine y Karma 6.4.4. Navegador: Chrome Headless 158.0.0.0 (Windo
 
 | Métrica | Cobertura | Cubierto / total |
 | --- | --- | --- |
-| Sentencias | 43,37% | 144 / 332 |
-| Ramas | 34,81% | 86 / 247 |
-| Funciones | 50,94% | 54 / 106 |
-| Líneas | 45,05% | 132 / 293 |
+| Sentencias | 42,90% | 142 / 331 |
+| Ramas | 34,69% | 85 / 245 |
+| Funciones | 50,00% | 54 / 108 |
+| Líneas | 44,52% | 130 / 292 |
 
 ## Método y proceso
 

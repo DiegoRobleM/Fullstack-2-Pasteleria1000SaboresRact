@@ -2,7 +2,6 @@ package com.example.pasteleria.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.example.pasteleria.dto.ResumenVentas;
 import com.example.pasteleria.entity.DetallePedido;
 import com.example.pasteleria.entity.Pedido;
 import java.util.List;

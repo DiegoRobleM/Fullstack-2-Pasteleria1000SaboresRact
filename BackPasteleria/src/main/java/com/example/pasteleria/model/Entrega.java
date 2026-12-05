@@ -2,7 +2,7 @@ package com.example.pasteleria.model;
 
 import java.util.Map;
 
-/** Opción de entrega de un pedido. Mismas opciones que el front (services/pedidos.js). */
+/** Opción de entrega de un pedido. Mismas opciones que el front (model/entrega.js). */
 public record Entrega(String nombre, int costo) {
 
 	private static final Map<String, Entrega> OPCIONES = Map.of(

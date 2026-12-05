@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validarProducto, rutaImagen } from "../../src/model/index.js";
+import { validarProducto } from "../../src/model/producto.js";
+import { rutaImagen } from "../../src/utils/rutaImagen.js";
 
 const valido = {
   titulo: " Torta ",

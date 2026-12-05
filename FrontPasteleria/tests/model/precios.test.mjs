@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { precioFinal, totalCarrito } from "../../src/model/index.js";
+import { precioFinal, totalCarrito } from "../../src/model/precios.js";
 
 test("precioFinal aplica el descuento, redondea y acota entre 0 y 100", () => {
   assert.equal(precioFinal({ precio: 25000 }), 25000);

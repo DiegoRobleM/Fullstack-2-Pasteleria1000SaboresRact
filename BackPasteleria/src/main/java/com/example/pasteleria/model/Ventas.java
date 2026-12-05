@@ -1,6 +1,5 @@
 package com.example.pasteleria.model;
 
-import com.example.pasteleria.dto.ResumenVentas;
 import com.example.pasteleria.entity.DetallePedido;
 import com.example.pasteleria.entity.Pedido;
 import java.util.Comparator;

@@ -4,8 +4,8 @@ import { BarraNavegacion } from "../../components/estructura/barraNavegacion.jsx
 import { PiePagina } from "../../components/estructura/piePagina.jsx";
 import { useTienda } from "../../context/ContextoTienda.jsx";
 import { useTituloPagina } from "../../hooks/useTituloPagina.js";
-import { opcionesEntrega } from "../../services/pedidos.js";
-import { totalCarrito, precioFinal } from "../../utils/precios.js";
+import { opcionesEntrega } from "../../model/entrega.js";
+import { totalCarrito, precioFinal } from "../../model/precios.js";
 import { formatearPrecio } from "../../utils/formatoPrecio.js";
 import estilos from "./checkout.module.css";
 import Alerta from "../../components/alerta/alerta.jsx";

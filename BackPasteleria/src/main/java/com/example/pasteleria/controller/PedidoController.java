@@ -2,8 +2,8 @@ package com.example.pasteleria.controller;
 
 import com.example.pasteleria.dto.CambioEstado;
 import com.example.pasteleria.dto.PedidoSolicitud;
-import com.example.pasteleria.dto.ResumenVentas;
 import com.example.pasteleria.entity.Pedido;
+import com.example.pasteleria.model.ResumenVentas;
 import com.example.pasteleria.service.PedidoService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;

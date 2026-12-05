@@ -1,27 +1,15 @@
 import { pedirApi, segundosRestantes } from "./api.js";
+import { borrarSesion, guardarSesion, leerSesion } from "./sesion.js";
 
 // Al recargar la página la sesión se lee del almacenamiento. Si el token ya
 // venció, se descarta en vez de mostrar una sesión que el backend rechazaría.
 export function obtenerUsuarioActivo() {
-  const texto =
-    sessionStorage.getItem("usuarioActivo") ||
-    localStorage.getItem("usuarioActivo");
-  try {
-    const usuario = texto ? JSON.parse(texto) : null;
-    if (usuario && segundosRestantes(usuario.token) === 0) {
-      cerrarSesionGuardada();
-      return null;
-    }
-    return usuario;
-  } catch {
-    cerrarSesionGuardada();
+  const usuario = leerSesion()?.datos ?? null;
+  if (usuario && segundosRestantes(usuario.token) === 0) {
+    borrarSesion();
     return null;
   }
-}
-
-export function cerrarSesionGuardada() {
-  sessionStorage.removeItem("usuarioActivo");
-  localStorage.removeItem("usuarioActivo");
+  return usuario;
 }
 
 // Se validan los datos antes de llamar a la API, con los mismos mensajes de siempre.
@@ -113,10 +101,10 @@ export async function iniciarSesion(formulario) {
     comuna,
     token: respuesta.token,
   };
-  cerrarSesionGuardada();
-  (formulario.has("recordarCuenta") ? localStorage : sessionStorage).setItem(
-    "usuarioActivo",
-    JSON.stringify(usuario),
+  borrarSesion();
+  guardarSesion(
+    usuario,
+    formulario.has("recordarCuenta") ? localStorage : sessionStorage,
   );
   return {
     texto: `Bienvenido, ${usuario.nombre}. Ingreso correcto.`,

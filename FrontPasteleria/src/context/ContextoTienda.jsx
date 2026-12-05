@@ -6,15 +6,13 @@ import {
   renovarSiHaceFalta,
 } from "../services/api.js";
 import { leerArreglo } from "../utils/almacenamiento.js";
-import {
-  cerrarSesionGuardada,
-  obtenerUsuarioActivo,
-} from "../services/autenticacion.js";
+import { obtenerUsuarioActivo } from "../services/autenticacion.js";
+import { borrarSesion } from "../services/sesion.js";
 import {
   agregarAlCarrito,
   cambiarCantidadCarrito,
   normalizarCarrito,
-} from "../services/carrito.js";
+} from "../model/carrito.js";
 import { crearPedido, obtenerPedidos } from "../services/pedidos.js";
 const ContextoTienda = createContext(null);
 export function ProveedorTienda({ children }) {
@@ -88,7 +86,7 @@ export function ProveedorTienda({ children }) {
     guardarCarrito([]);
   }
   function cerrarSesion() {
-    cerrarSesionGuardada();
+    borrarSesion();
     establecerUsuario(null);
     establecerPedidos([]);
   }

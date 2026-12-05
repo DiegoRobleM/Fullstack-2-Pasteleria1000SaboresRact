@@ -1,7 +1,7 @@
 import estilos from "./filaCarrito.module.css";
 import { useTienda } from "../../context/ContextoTienda.jsx";
 import { formatearPrecio } from "../../utils/formatoPrecio.js";
-import { precioFinal } from "../../utils/precios.js";
+import { precioFinal } from "../../model/precios.js";
 import { rutaImagen } from "../../utils/rutaImagen.js";
 import { PrecioProducto } from "../productos/precioProducto.jsx";
 import Alerta from "../alerta/alerta.jsx";

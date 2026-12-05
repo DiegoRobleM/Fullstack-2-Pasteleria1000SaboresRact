@@ -9,7 +9,7 @@ import estilos from "./catalogo.module.css";
 import { useTienda } from "../../context/ContextoTienda.jsx";
 import { useNotificacion } from "../../hooks/useNotificacion.js";
 import { useTituloPagina } from "../../hooks/useTituloPagina.js";
-import { precioFinal } from "../../utils/precios.js";
+import { precioFinal } from "../../model/precios.js";
 
 function obtenerTituloPagina(categoria, soloOfertas) {
   if (soloOfertas) return "Ofertas Especiales";

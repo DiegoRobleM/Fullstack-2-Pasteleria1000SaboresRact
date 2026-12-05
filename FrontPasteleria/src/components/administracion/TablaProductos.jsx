@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { formatearPrecio } from "../../utils/formatoPrecio.js";
-import { precioFinal } from "../../utils/precios.js";
+import { precioFinal } from "../../model/precios.js";
 import { nombreCategoria } from "../../data/categorias.js";
 import Alerta from "../alerta/alerta.jsx";
 export default function TablaProductos({ productos, onEditar, onEliminar }) {

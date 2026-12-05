@@ -6,7 +6,7 @@ import { useTienda } from "../../context/ContextoTienda.jsx";
 import { useTituloPagina } from "../../hooks/useTituloPagina.js";
 import { paginas } from "../../app/pages.js";
 import { formatearPrecio } from "../../utils/formatoPrecio.js";
-import { totalCarrito } from "../../utils/precios.js";
+import { totalCarrito } from "../../model/precios.js";
 import estilos from "./carrito.module.css";
 
 export default function Carrito() {

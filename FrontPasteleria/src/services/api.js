@@ -1,8 +1,8 @@
+import { borrarSesion, guardarSesion, leerSesion } from "./sesion.js";
+
 // Cliente común para hablar con el backend (Spring Boot).
 export const URL_API =
   import.meta.env?.VITE_URL_API || "http://localhost:8080/api";
-
-const CLAVE_SESION = "usuarioActivo";
 
 // La escucha ContextoTienda para cerrar la sesión en pantalla.
 export const EVENTO_SESION_EXPIRADA = "sesion-expirada";
@@ -11,21 +11,6 @@ export const EVENTO_SESION_RENOVADA = "sesion-renovada";
 
 // Si al token le quedan menos de 30 minutos, se pide uno nuevo.
 const MARGEN_RENOVACION = 30 * 60;
-
-// El token se guarda junto al usuario activo al iniciar sesión, en
-// sessionStorage o en localStorage ("Recordar cuenta").
-function leerSesion() {
-  for (const almacen of [sessionStorage, localStorage]) {
-    const texto = almacen.getItem(CLAVE_SESION);
-    if (!texto) continue;
-    try {
-      return { datos: JSON.parse(texto), almacen };
-    } catch {
-      return null;
-    }
-  }
-  return null;
-}
 
 /**
  * Segundos que le quedan al token según su dato "exp" (0 si venció o no se puede leer).
@@ -42,8 +27,7 @@ export function segundosRestantes(token) {
 }
 
 function expirarSesion() {
-  sessionStorage.removeItem(CLAVE_SESION);
-  localStorage.removeItem(CLAVE_SESION);
+  borrarSesion();
   window.dispatchEvent(new Event(EVENTO_SESION_EXPIRADA));
 }
 
@@ -79,7 +63,7 @@ async function renovar({ datos, almacen }) {
       rol: respuesta.usuario?.rol || datos.rol,
       token: respuesta.token,
     };
-    almacen.setItem(CLAVE_SESION, JSON.stringify(actualizado));
+    guardarSesion(actualizado, almacen);
     window.dispatchEvent(new Event(EVENTO_SESION_RENOVADA));
     return respuesta.token;
   } catch (error) {
